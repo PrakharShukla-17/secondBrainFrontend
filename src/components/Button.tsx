@@ -2,8 +2,10 @@ import type { ReactElement } from "react";
 
 export interface ButtonProps{
     variant:"primary"|"secondary",
-    startIcon:ReactElement,
-    text: string
+    startIcon?:ReactElement,
+    text: string,
+    onClick?:()=>void,
+    loading?:boolean
 }
 
 const variantClass={
@@ -16,9 +18,9 @@ const defaultClass="px-3 py-2 rounded font-light flex justify-center items-cente
 
 
 
-export function Button({variant,startIcon,text}:ButtonProps){
+export function Button({variant,startIcon,text,onClick,loading}:ButtonProps){
     return(
-        <button className={variantClass[variant]+" "+defaultClass}>
+        <button disabled={loading} onClick={onClick} className={variantClass[variant]+" "+defaultClass+ `${loading?" opacity-45":""}`}>
                 <div className="pr-2">
             {startIcon}
             </div>

@@ -1,25 +1,23 @@
 
+
 import './App.css'
-import { Button } from './components/Button'
-import { Card } from './components/Card'
-import { PlusIcon } from './icons/PlusIcon'
-import { ShareIcon } from './icons/ShareIcon'
+
+
+import { DashBoard } from './pages/Dashboard'
+import { Login } from './pages/Login'
+import { Signup } from './pages/Signup'
+import { BrowserRouter,Routes,Route } from 'react-router-dom'
 
 function App() {
- 
-  return (
-   <div className='p-5'>
-    <div className='flex justify-end gap-2'>
-      <Button variant='primary' text='Add Content' startIcon={<PlusIcon></PlusIcon>}></Button>
-      <Button variant='secondary' text='Share Brain' startIcon={<ShareIcon></ShareIcon>}></Button>
-</div>
-
-<div className='flex gap-24'>
-      <Card type='youtube' link='https://www.youtube.com/watch?v=w-ZDaVnHGNw' title='The Libido issue'></Card>
-      <Card type='twitter' link='https://x.com/PopBase/status/2052765664717181042' title='The Libido issue'></Card>
-</div>
-   </div>
-  )
+ return(
+  <BrowserRouter>
+      <Routes>
+        <Route path='/signup' element={<Signup></Signup>}></Route>
+        <Route path='/dashboard' element={ <DashBoard></DashBoard>}></Route>
+        <Route path='/login' element={<Login></Login>}></Route>
+      </Routes>
+  </BrowserRouter>
+ )
 }
 
 export default App
